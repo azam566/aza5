@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+إدارة المستخدمين
+</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+<h2>
+إضافة المستخدمين
+</h2>
+
+<button onclick="logout()">
+خروج
+</button>
+
+</div>
+
+
+
+<div class="card">
+
+
+<input id="name" placeholder="اسم الموظف">
+
+
+<input id="username" placeholder="اسم المستخدم">
+
+
+<input id="password" type="password" placeholder="كلمة المرور">
+
+
+
+<select id="type" onchange="changeType()">
+
+<option value="حارس أمن">
+حارس أمن
+</option>
+
+
+<option value="مراقب مخالفات">
+مراقب مخالفات
+</option>
+
+
+</select>
+
+
+
+
+<select id="facility">
+
+<option value="">
+اختر المنشأة
+</option>
+
+
+</select>
+
+
+
+
+
+<button onclick="addUser()">
+
+حفظ الحساب
+
+</button>
+
+
+<p id="msg"
+style="color:green;font-weight:bold;">
+</p>
+
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>
+اسم الموظف
+</th>
+
+
+<th>
+اسم المستخدم
+</th>
+
+
+<th>
+النوع
+</th>
+
+
+<th>
+المنشأة
+</th>
+
+
+<th>
+حذف
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+<tbody id="usersList">
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+
+let users =
+JSON.parse(
+localStorage.getItem("users")
+) || [];
+
+
+
+let hospitals =
+JSON.parse(
+localStorage.getItem("hospitals")
+) || [];
+
+
+
+
+
+function loadHospitals(){
+
+
+let box =
+document.getElementById("facility");
+
+
+box.innerHTML =
+'<option value="">اختر المنشأة</option>';
+
+
+
+hospitals.forEach(h=>{
+
+
+box.innerHTML +=
+
+`
+<option value="${h}">
+${h}
+</option>
+`;
+
+
+});
+
+
+}
+
+
+
+
+
+
+
+function changeType(){
+
+
+let type =
+document.getElementById("type").value;
+
+
+
+let facility =
+document.getElementById("facility");
+
+
+
+if(type=="مراقب مخالفات"){
+
+
+facility.style.display="none";
+
+
+}
+
+else{
+
+
+facility.style.display="block";
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+function addUser(){
+
+
+let user = {
+
+
+name:
+document.getElementById("name").value,
+
+
+username:
+document.getElementById("username").value,
+
+
+password:
+document.getElementById("password").value,
+
+
+role:
+document.getElementById("type").value,
+
+
+facility:
+document.getElementById("type").value=="حارس أمن"
+
+?
+document.getElementById("facility").value
+
+:
+
+"كل المنشآت"
+
+
+};
+
+
+
+
+if(
+user.username==""
+||
+user.password==""
+
+){
+
+
+document.getElementById("msg").innerHTML =
+"❌ اكتب اسم الدخول وكلمة المرور";
+
+
+return;
+
+}
+
+
+
+
+
+users.push(user);
+
+
+
+localStorage.setItem(
+
+"users",
+
+JSON.stringify(users)
+
+);
+
+
+
+document.getElementById("msg").innerHTML =
+"✅ تم إنشاء الحساب";
+
+
+
+showUsers();
+
+
+}
+
+
+
+
+
+
+
+
+function showUsers(){
+
+
+let box =
+document.getElementById("usersList");
+
+
+box.innerHTML="";
+
+
+
+users.forEach((u,index)=>{
+
+
+box.innerHTML +=
+
+
+`
+
+<tr>
+
+
+<td>
+${u.name}
+</td>
+
+
+<td>
+${u.username}
+</td>
+
+
+<td>
+${u.role}
+</td>
+
+
+<td>
+${u.facility}
+</td>
+
+
+
+<td>
+
+<button onclick="deleteUser(${index})">
+
+حذف
+
+</button>
+
+</td>
+
+
+</tr>
+
+
+`;
+
+
+});
+
+
+}
+
+
+
+
+
+
+
+function deleteUser(index){
+
+
+users.splice(index,1);
+
+
+
+localStorage.setItem(
+
+"users",
+
+JSON.stringify(users)
+
+);
+
+
+
+showUsers();
+
+
+}
+
+
+
+
+
+
+
+function logout(){
+
+window.location.href="admin.html";
+
+}
+
+
+
+loadHospitals();
+
+showUsers();
+
+changeType();
+
+
+
+</script>
+
+
+</body>
+
+</html>

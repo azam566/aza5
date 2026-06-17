@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+لوحة وزارة الصحة
+</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+
+
+
+<aside class="sidebar">
+
+
+<div class="brand">
+
+
+<div class="health-logo">
+
+♡
+</div>
+
+
+<h2>
+وزارة الصحة
+</h2>
+
+
+<p>
+نظام الأمن والسلامة
+</p>
+
+
+</div>
+
+
+
+
+<nav>
+
+
+<a href="admin.html">
+الرئيسية
+</a>
+
+
+<a href="hospitals.html">
+إدارة المنشآت
+</a>
+
+
+<a href="users.html">
+إدارة المستخدمين
+</a>
+
+
+
+<a onclick="logout()">
+تسجيل خروج
+</a>
+
+
+</nav>
+
+
+</aside>
+
+
+
+
+
+<!-- المحتوى -->
+
+
+<main class="content">
+
+
+
+<div class="top-card">
+
+
+<h1>
+مرحباً بك 👋
+</h1>
+
+
+<p>
+لوحة تحكم مسؤول النظام - وزارة الصحة
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="stats">
+
+
+
+<div class="stat-card">
+
+
+<h3>
+ المنشآت
+</h3>
+
+
+<strong id="hospitalCount">
+0
+</strong>
+
+
+</div>
+
+
+
+
+<div class="stat-card">
+
+
+<h3>
+المستخدمين
+</h3>
+
+
+<strong id="userCount">
+0
+</strong>
+
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+
+<h3>
+المخالفات
+</h3>
+
+
+<strong id="violationCount">
+0
+</strong>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<div class="quick">
+
+
+<h2>
+الوصول السريع
+</h2>
+
+
+<a href="hospitals.html">
+إدارة المنشآت
+</a>
+
+
+<a href="users.html">
+👥 إضافة مستخدم
+</a>
+
+
+
+</div>
+
+
+
+
+</main>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+
+function logout(){
+
+localStorage.clear();
+
+window.location.href="login.html";
+
+
+}
+
+
+
+
+let hospitals =
+JSON.parse(
+localStorage.getItem("hospitals")
+) || [];
+
+
+
+let users =
+JSON.parse(
+localStorage.getItem("users")
+) || [];
+
+
+
+let violations =
+JSON.parse(
+localStorage.getItem("violations")
+) || [];
+
+
+
+
+document.getElementById("hospitalCount")
+.innerHTML =
+hospitals.length;
+
+
+
+
+document.getElementById("userCount")
+.innerHTML =
+users.length;
+
+
+
+
+document.getElementById("violationCount")
+.innerHTML =
+violations.length;
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+ <html lang="ar" dir="rtl"> 
+<head> 
+<meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title> نظام مخالفات وزارة الصحة </title>
+ <link rel="stylesheet" href="style.css">
+ </head> 
+ 
+ 
+<body>
+ 
+  <div class="login-page">
+   
+ <div class="login-card">
+  
+ <div class="logo">  </div> 
+ 
+<h1> وزارة الصحة </h1>
+
+ <h3> نظام إدارة مخالفات الأمن والسلامة </h3>
+ <label> اسم المستخدم </label> 
+ 
+<input id="username" type="text" placeholder="أدخل اسم المستخدم">
+
+ <label> كلمة المرور </label>
+ 
+ <input id="password" type="password" placeholder="أدخل كلمة المرور"> 
+ 
+<button onclick="login()"> دخول </button>
+
+ <p id="msg" style=" color:red; font-weight:bold; margin-top:15px; "></p>
+ 
+</div> 
+
+</div> 
+
+
+<script> 
+function login(){ let username = document.getElementById("username").value.trim(); let password = document.getElementById("password").value.trim(); let msg = document.getElementById("msg"); if(username=="" || password==""){ msg.innerHTML = "❌ الرجاء إدخال اسم المستخدم وكلمة المرور"; return; } if( username=="admin" && password=="1234" ){ localStorage.setItem( "currentUser", JSON.stringify({ username:"admin", role:"admin" }) ); window.location.href= "admin.html"; return; } 
+let users = JSON.parse( localStorage.getItem("users") ) || []; let user = users.find(u=> u.username==username && u.password==password ); if(!user){ msg.innerHTML = "❌ اسم المستخدم أو كلمة المرور غير صحيحة"; return; } localStorage.setItem( "currentUser", JSON.stringify(user) ); if(user.role=="حارس أمن"){ window.location.href= "security.html"; return; } if(user.role=="مراقب مخالفات"){ window.location.href= "dashboard.html"; return; } msg.innerHTML = "❌ نوع الحساب غير معروف"; }
+</script>
+
+
+ </body>
+ 
+ </html>
+ 
+ 
+ 

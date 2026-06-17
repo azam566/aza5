@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+مركز مراقبة المخالفات - وزارة الصحة
+</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="monitor-page">
+
+
+
+<header class="monitor-header">
+
+
+<div>
+
+<h1>
+مركز مراقبة المخالفات
+</h1>
+
+
+<p>
+وزارة الصحة - غرفة المتابعة الأمنية
+</p>
+
+
+</div>
+
+
+
+<button onclick="logout()">
+تسجيل خروج
+</button>
+
+
+</header>
+
+
+
+
+
+
+<section class="monitor-stats">
+
+
+
+<div>
+
+<h3>
+كل المخالفات
+</h3>
+
+<strong id="allCount">
+0
+</strong>
+
+</div>
+
+
+
+
+<div>
+
+<h3>
+تدخين
+</h3>
+
+<strong id="smokeCount">
+0
+</strong>
+
+</div>
+
+
+
+
+
+<div>
+
+<h3>
+وقوف خاطئ
+</h3>
+
+<strong id="parkCount">
+0
+</strong>
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+<section class="monitor-box">
+
+
+<h2>
+سجل المخالفات
+</h2>
+
+
+
+<input 
+id="search"
+placeholder="🔍 البحث برقم المخالفة"
+onkeyup="searchViolation()">
+
+
+
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>
+رقم المخالفة
+</th>
+
+
+<th>
+النوع
+</th>
+
+
+<th>
+الهوية
+</th>
+
+
+<th>
+المنشأة
+</th>
+
+
+<th>
+السبب
+</th>
+
+
+<th>
+التاريخ
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="table">
+
+
+</tbody>
+
+
+</table>
+
+
+
+</section>
+
+
+
+
+
+</div>
+
+
+
+
+<script>
+
+
+let violations = JSON.parse(
+
+localStorage.getItem("violations")
+
+) || [];
+
+
+
+
+function load(data){
+
+
+let box =
+document.getElementById("table");
+
+
+box.innerHTML="";
+
+
+
+data.forEach(v=>{
+
+
+box.innerHTML += `
+
+
+<tr>
+
+
+<td>
+${v.number}
+</td>
+
+
+
+<td>
+${v.type}
+</td>
+
+
+
+<td>
+${v.id}
+</td>
+
+
+
+<td>
+${v.facility}
+</td>
+
+
+
+<td>
+${v.reason}
+</td>
+
+
+
+<td>
+${v.date}
+</td>
+
+
+</tr>
+
+
+`;
+
+
+});
+
+
+}
+
+
+
+
+
+document.getElementById("allCount")
+.innerHTML =
+violations.length;
+
+
+
+document.getElementById("smokeCount")
+.innerHTML =
+
+violations.filter(v=>v.type=="تدخين").length;
+
+
+
+document.getElementById("parkCount")
+.innerHTML =
+
+violations.filter(v=>v.type=="وقوف خاطئ").length;
+
+
+
+
+
+
+
+function searchViolation(){
+
+
+let value =
+document.getElementById("search")
+.value;
+
+
+
+let result = violations.filter(v=>{
+
+
+return (
+
+v.id.includes(value)
+
+||
+
+v.facility.includes(value)
+
+||
+
+v.type.includes(value)
+
+
+);
+
+
+});
+
+
+
+load(result);
+
+
+}
+
+
+
+
+function logout(){
+
+
+localStorage.clear();
+
+
+window.location.href="login.html";
+
+
+}
+
+
+
+load(violations);
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

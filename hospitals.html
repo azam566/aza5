@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+إدارة المنشآت
+</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+
+<div class="header">
+
+<h2>
+إدارة المنشآت
+</h2>
+
+
+<button onclick="logout()">
+خروج
+</button>
+
+
+</div>
+
+
+
+
+<div class="card">
+
+
+<h2>
+إضافة منشأة
+</h2>
+
+
+<input id="hospitalName"
+placeholder="اسم المنشأة">
+
+
+
+<button onclick="addHospital()">
+
+إضافة
+
+</button>
+
+
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>
+المنشأة
+</th>
+
+<th>
+حذف
+</th>
+
+
+</tr>
+
+</thead>
+
+
+<tbody id="list">
+
+</tbody>
+
+
+</table>
+
+
+
+</div>
+
+
+
+
+<script>
+
+
+let hospitals =
+JSON.parse(
+localStorage.getItem("hospitals")
+) || [];
+
+
+
+function show(){
+
+
+let list =
+document.getElementById("list");
+
+
+list.innerHTML="";
+
+
+hospitals.forEach(function(h,index){
+
+
+list.innerHTML+=`
+
+<tr>
+
+<td>
+${h}
+</td>
+
+
+<td>
+
+<button onclick="removeHospital(${index})">
+
+حذف
+
+</button>
+
+</td>
+
+
+</tr>
+
+`;
+
+
+});
+
+
+}
+
+
+
+
+function addHospital(){
+
+
+let name =
+document.getElementById("hospitalName").value.trim();
+
+
+
+if(name==""){
+
+alert("اكتب اسم المنشأة");
+
+return;
+
+}
+
+
+
+hospitals.push(name);
+
+
+
+localStorage.setItem(
+
+"hospitals",
+
+JSON.stringify(hospitals)
+
+);
+
+
+
+show();
+
+
+}
+
+
+
+
+function removeHospital(index){
+
+
+hospitals.splice(index,1);
+
+
+localStorage.setItem(
+
+"hospitals",
+
+JSON.stringify(hospitals)
+
+);
+
+
+
+show();
+
+
+}
+
+
+
+
+function logout(){
+
+window.location.href="admin.html";
+
+}
+
+
+
+show();
+
+
+</script>
+
+
+</body>
+
+</html>

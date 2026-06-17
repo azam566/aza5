@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+لوحة حارس الأمن - وزارة الصحة
+</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="security-page">
+
+
+<header class="security-header">
+
+
+<div>
+
+<h1>
+️ نظام الأمن الصحي
+</h1>
+
+<p>
+وزارة الصحة - إدارة الامن و السلامة 
+</p>
+
+</div>
+
+
+<button onclick="logout()">
+تسجيل خروج
+</button>
+
+
+</header>
+
+
+
+
+
+<section class="security-profile">
+
+
+<div class="profile-icon">
+
+</div>
+
+
+<div>
+
+<h2 id="guardName">
+حارس الأمن
+</h2>
+
+
+<p id="facilityName">
+المنشأة
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<section class="security-actions">
+
+
+
+<a href="smoking.html" class="security-card">
+
+
+<div>
+
+</div>
+
+
+<h2>
+مخالفة التدخين
+</h2>
+
+
+<p>
+تحرير مخالفة داخل المنشأة
+</p>
+
+
+</a>
+
+
+
+
+
+
+<a href="parking.html" class="security-card">
+
+
+<div>
+
+</div>
+
+
+<h2>
+مخالفة الوقوف الخاطئ
+</h2>
+
+
+<p>
+تسجيل مخالفة مركبة داخل المنشأة
+</p>
+
+
+</a>
+
+
+
+
+</section>
+
+
+
+
+
+<section class="security-info">
+
+
+<h2>
+إحصائيات الحارس
+</h2>
+
+
+<div class="mini-stat">
+
+
+<span>
+المخالفات المحررة
+</span>
+
+
+<strong id="myCount">
+0
+</strong>
+
+
+</div>
+
+
+</section>
+
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+
+let user = JSON.parse(
+
+localStorage.getItem("currentUser")
+
+);
+
+
+
+
+if(user){
+
+
+document.getElementById("guardName")
+.innerHTML =
+user.name;
+
+
+
+document.getElementById("facilityName")
+.innerHTML =
+"اسم الموظف "+user.facility;
+
+
+
+}
+
+
+
+
+
+
+let violations = JSON.parse(
+
+localStorage.getItem("violations")
+
+) || [];
+
+
+
+let count = violations.filter(v =>
+
+v.security === user.name
+
+).length;
+
+
+
+document.getElementById("myCount")
+.innerHTML=count;
+
+
+
+
+
+function logout(){
+
+
+localStorage.clear();
+
+
+window.location.href="../login.html";
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>

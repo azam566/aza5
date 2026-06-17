@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+مخالفة تدخين
+</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>
+مخالفة التدخين
+</h2>
+
+<button onclick="back()">
+الرئيسية
+</button>
+
+</div>
+
+<div class="card">
+
+<label>
+رقم الهوية الوطنية
+</label>
+
+<input id="id">
+
+<label>
+صورة الهوية الوطنية
+</label>
+
+<input type="file" id="identity">
+
+<label>
+سبب المخالفة
+</label>
+
+<textarea id="reason"></textarea>
+
+<p id="msg"
+style="
+color:green;
+font-weight:bold;
+margin-top:15px;
+">
+</p>
+
+<button onclick="createViolation()">
+تحرير المخالفة
+</button>
+
+</div>
+
+<script>
+
+function createViolation(){
+
+let user = JSON.parse(
+localStorage.getItem("currentUser")
+);
+
+if(!user){
+
+document.getElementById("msg").innerHTML =
+"❌ لا يوجد حساب حارس مسجل";
+
+return;
+
+}
+
+let id =
+document.getElementById("id").value;
+
+let reason =
+document.getElementById("reason").value;
+
+if(id.trim()=="" || reason.trim()==""){
+
+document.getElementById("msg").innerHTML =
+"❌ الرجاء تعبئة جميع الحقول";
+
+return;
+
+}
+
+let violations = JSON.parse(
+localStorage.getItem("violations")
+) || [];
+
+violations.push({
+
+number:
+"V-" + Date.now(),
+
+type:
+"تدخين",
+
+id:
+id,
+
+facility:
+user.facility,
+
+security:
+user.name,
+
+reason:
+reason,
+
+date:
+new Date().toLocaleString("ar-SA")
+
+});
+
+localStorage.setItem(
+"violations",
+JSON.stringify(violations)
+);
+
+document.getElementById("msg").innerHTML =
+"✅ تم إرسال المخالفة بنجاح";
+
+document.getElementById("id").value = "";
+document.getElementById("reason").value = "";
+document.getElementById("identity").value = "";
+
+}
+
+function back(){
+
+window.location.href="security.html";
+
+}
+
+</script>
+
+</body>
+
+</html>
